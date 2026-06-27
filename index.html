@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playwrite+US+Trad:wght@100..400&display=swap" rel="stylesheet">
+    <title>Kavarna</title>
+    <style>
+      * { margin: 0; padding: 0; }
+      canvas { display: block; }
+    </style>
+  </head>
+<body>
+<button id="mute-button" class="mute-button">
+    <img id="mute-icon" src="/textures/glasba.png" alt="Sound on">
+</button>
+  <div id="app"></div>
+
+  <div id="intro-screen">
+
+    <div class="intro-content">
+
+        <h1>Čipi's Coffee</h1>
+
+        <p>
+            Dobrodošli v naši virtualni kavarni.
+            Raziščite prostor in odkrijte naše
+            Single Origin kave.
+        </p>
+
+        <button id="enter-btn">
+            VSTOPI V KAVARNO
+        </button>
+
+    </div>
+
+</div>
+
+  <div id="experience">
+    <canvas id="experience-canvas" class="experience-canvas"></canvas>
+  </div>
+
+  <!-- kava popup -->
+  
+<div class="popup-overlay"></div>
+
+<div class="coffee-popup">
+  <button class="popup-close">x</button>
+
+  <div class="popup-image">
+    <img class="popup-main-image" src="" alt="Coffee">
+  </div>
+
+  <div class="popup-content">
+    <span class="popup-origin"></span>
+
+    <h2 class="popup-title"></h2>
+
+    <img class="jakost" src="" alt="Jakost kave">
+
+    <div class="popup-info">
+      <div class="info-item">
+        <span class="label">PRAŽENOST</span>
+        <span class="value popup-roast"></span>
+      </div>
+
+      <div class="info-item">
+        <span class="label">IZVOR</span>
+        <span class="value popup-country"></span>
+      </div>
+    </div>
+
+    <p class="popup-description"></p>
+  </div>
+</div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
