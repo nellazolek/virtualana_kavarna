@@ -203,7 +203,38 @@ window.addEventListener("touchstart", (event) => {
     const touch = event.touches[0];
     pointer.x = (touch.clientX / window.innerWidth) * 2 - 1;
     pointer.y = -(touch.clientY / window.innerHeight) * 2 + 1;
-});
+
+    // Takoj posodobi raycaster
+    raycaster.setFromCamera(pointer, camera);
+    const intersects = raycaster.intersectObjects(raycasterObjects);
+
+    if (intersects.length > 0) {
+        const clickedObject = intersects[0].object;
+
+        if (clickedObject.userData.coffeeName) {
+            showCoffeePopup(clickedObject.userData.coffeeName);
+        }
+
+        if (clickedObject.name.includes("omara_gumbi")) {
+            coffeeSound.currentTime = 0;
+            coffeeSound.play().catch(err => console.log(err));
+
+            gsap.to(clickedObject.scale, {
+                x: clickedObject.userData.initialScale.x * 0.85,
+                y: clickedObject.userData.initialScale.y * 0.85,
+                duration: 0.12,
+                yoyo: true,
+                repeat: 1,
+                ease: "power2.inOut",
+            });
+        }
+    }
+
+    if (!ambientStarted) {
+        ambientStarted = true;
+        ambientMusic.play().catch(err => console.log(err));
+    }
+}, { passive: true });
 
 // coffee popup
 function showCoffeePopup(coffeeName) {
