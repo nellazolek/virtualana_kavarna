@@ -198,6 +198,13 @@ window.addEventListener("mousemove", (event) => {
     pointer.x = (event.clientX / window.innerWidth) * 2 - 1;
     pointer.y = -(event.clientY / window.innerHeight) * 2 + 1;
 });
+
+window.addEventListener("touchstart", (event) => {
+    const touch = event.touches[0];
+    pointer.x = (touch.clientX / window.innerWidth) * 2 - 1;
+    pointer.y = -(touch.clientY / window.innerHeight) * 2 + 1;
+});
+
 // coffee popup
 function showCoffeePopup(coffeeName) {
     const coffee = coffeeData[coffeeName];
@@ -474,7 +481,7 @@ const render = () => {
     //console.log ("0000000");
     //console.log (controls.target);
 
-    //raycaster
+
 // raycaster
 raycaster.setFromCamera(pointer, camera);
 
